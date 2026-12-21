@@ -1,0 +1,23 @@
+# Private, per-user brand configuration — never commit this
+.linkedin-launch/
+linkedin-config.md
+
+# Generated assets (images, carousels, dashboards)
+output/
+assets/generated/
+
+# macOS Finder alias (a local pointer to source material, not repo content)
+* alias
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc

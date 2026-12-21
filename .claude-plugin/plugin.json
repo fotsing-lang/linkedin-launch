@@ -1,0 +1,11 @@
+{
+  "name": "linkedin-launch",
+  "description": "A portable set of AI skills for building, optimizing and monetizing a LinkedIn presence. Adapted from Charlie Hills' 9-prompt LinkedIn system.",
+  "version": "1.0.0",
+  "author": {
+    "name": "LinkedIn Launch contributors"
+  },
+  "homepage": "https://github.com/<YOUR-GITHUB-USERNAME>/linkedin-launch",
+  "license": "MIT",
+  "keywords": ["linkedin", "personal-branding", "content", "ai", "skills"]
+}

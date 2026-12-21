@@ -1,0 +1,14 @@
+{
+  "name": "linkedin-launch",
+  "owner": {
+    "name": "LinkedIn Launch contributors",
+    "url": "https://github.com/<YOUR-GITHUB-USERNAME>/linkedin-launch"
+  },
+  "plugins": [
+    {
+      "name": "linkedin-launch",
+      "source": "./",
+      "description": "Ten AI skills for building, optimizing and monetizing a LinkedIn presence, adapted from Charlie Hills' 9-prompt LinkedIn system."
+    }
+  ]
+}

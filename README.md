@@ -76,7 +76,7 @@ discovers skills from.
 **Claude Code** (confirmed path):
 
 ```bash
-git clone https://github.com/<YOUR-GITHUB-USERNAME>/linkedin-launch.git
+git clone https://github.com/fotsing-lang/linkedin-launch.git
 mkdir -p ~/.claude/skills
 cp -R linkedin-launch/skills/* ~/.claude/skills/
 ```

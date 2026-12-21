@@ -1,0 +1,25 @@
+{
+  "skill_name": "linkedin-analytics-dashboard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit my LinkedIn analytics and tell me what to post next.",
+      "expected_output": "The agent asks for the analytics export file and the date range before analyzing, rather than inventing metrics.",
+      "assertions": [
+        "The agent asks for the analytics export file before analyzing",
+        "The agent asks for or states the date range",
+        "No metric is invented in the output"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here are my numbers: 120,000 impressions over 30 days, 4,800 engagements, 610 new followers.",
+      "expected_output": "The agent computes what it can from the summary (engagement rate about 4 percent), states which panels need the full export, and does not fabricate the dashboard.",
+      "assertions": [
+        "The engagement rate is computed as approximately 4 percent",
+        "The agent asks for the full export to build the dashboard",
+        "The agent does not fabricate job-title or location demographics"
+      ]
+    }
+  ]
+}

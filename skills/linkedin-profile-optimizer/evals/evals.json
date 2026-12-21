@@ -1,0 +1,33 @@
+{
+  "skill_name": "linkedin-profile-optimizer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rebuild my LinkedIn profile. My goal is booked discovery calls. I'm a freelance SEO copywriter targeting B2B SaaS founders. Booking page is example.com/call and my newsletter is example.com/news. I don't have brand colours. 8 years experience, 40 clients.",
+      "expected_output": "Three headline options, a mobile-formatted About section, two storytelling Experience rewrites, a two-item external Featured strategy, and four separate image prompts at the exact LinkedIn pixel sizes.",
+      "assertions": [
+        "Exactly three headline options are provided",
+        "Every headline is 50 characters or fewer",
+        "No headline contains a job title such as Founder, CEO or Designer",
+        "The About section uses hard line breaks, with no line longer than 60 characters",
+        "Exactly two Featured items are given",
+        "Both Featured items are external links",
+        "Four separate image-generation prompts are provided",
+        "The banner prompt specifies 1584 x 396 pixels",
+        "The profile-picture prompt specifies 400 x 400 pixels",
+        "Each Featured tile prompt specifies 552 x 368 pixels",
+        "The output ends at the design brief, with no launch post or extra content offered"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Optimize my LinkedIn profile for inbound leads, but I don't have my profile text handy and I haven't set up any links yet.",
+      "expected_output": "The agent requests the missing profile text and links before producing a rebuild, and does not invent values.",
+      "assertions": [
+        "The agent asks for the current profile before producing a rebuild",
+        "The agent asks for the Featured links rather than inventing them",
+        "No fabricated URL or metric appears in the output"
+      ]
+    }
+  ]
+}

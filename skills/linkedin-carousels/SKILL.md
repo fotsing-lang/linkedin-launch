@@ -1,6 +1,13 @@
 ---
 name: linkedin-carousels
 description: Turns a topic or article into a LinkedIn carousel at 4:5 (1080x1350) — first a slide-by-slide design brief for approval, then a generated carousel in a consistent brand style. Use when someone wants a carousel, document post, slide deck, swipe post or a multi-slide visual to teach or tell a story on LinkedIn.
+license: MIT
+compatibility: "Requires an image-generation tool that renders consistent text across slides."
+metadata:
+  source_prompt: "Prompt 7"
+  version: "1.0.0"
+  inputs: "Carousel content and a brand style (palette and typography)."
+  outputs: "An approved slide-by-slide brief, then a 1080x1350 (4:5) carousel."
 ---
 
 # Carousels

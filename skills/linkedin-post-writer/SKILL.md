@@ -1,6 +1,12 @@
 ---
 name: linkedin-post-writer
 description: Drafts a ready-to-publish, mobile-skimmable LinkedIn post — 20 lines or fewer, ~200-250 words, a blank line after every line, a bolded hook, a contrasting twist, a core built on a chosen framework (PAS, AIDA, BAB, STAR or SLAY) and a repost call to action. Use when someone wants a LinkedIn post written or rewritten from a topic and context, or wants a post in a specific copywriting framework.
+license: MIT
+metadata:
+  source_prompt: "Prompt 5"
+  version: "1.0.0"
+  inputs: "Topic, framework (PAS, AIDA, BAB, STAR or SLAY) and post context."
+  outputs: "A ready-to-publish post, <=20 lines, framework-structured, ending with a repost call to action."
 ---
 
 # Skimmable LinkedIn Posts

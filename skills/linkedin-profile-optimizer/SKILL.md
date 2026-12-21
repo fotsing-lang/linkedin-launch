@@ -1,6 +1,13 @@
 ---
 name: linkedin-profile-optimizer
 description: Rebuilds a LinkedIn profile into a conversion tool — headline options, a mobile-formatted About section, storytelling Experience rewrites, a Featured section strategy, and four ready-to-use image prompts (banner, profile picture, two Featured tiles) in exact LinkedIn pixel sizes. Use when someone wants to optimize, rewrite or launch their LinkedIn profile, turn it into a landing page, or attract inbound leads and booked calls.
+license: MIT
+compatibility: "Requires an image-generation tool for the four visual assets; the banner and profile-picture prompts expect the user to attach a headshot photo."
+metadata:
+  source_prompt: "Prompt 1"
+  version: "1.0.0"
+  inputs: "Current profile, goal, audience, offer, up to two featured links, brand colours and social proof."
+  outputs: "Three headline options, a mobile-formatted About, two storytelling Experience rewrites, a Featured strategy, and four separate image prompts."
 ---
 
 # LinkedIn Profile Optimizer

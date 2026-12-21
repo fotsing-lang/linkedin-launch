@@ -17,22 +17,54 @@ down on. See [ATTRIBUTION.md](ATTRIBUTION.md) for provenance and credit.
 
 ## What's inside
 
+<!-- skills:begin -->
 | Skill | What it does | From |
 |---|---|---|
-| [`linkedin-launch`](skills/linkedin-launch/SKILL.md) | **Orchestrator.** Routes your request to the right skill and sequences the whole end-to-end workflow. Start here if you don't know where to start. | — |
-| [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/SKILL.md) | Rebuilds your profile into a conversion tool: headline, About, Experience, Featured strategy, plus four ready-to-use image prompts (banner, profile picture, two Featured tiles) in exact LinkedIn pixel sizes. | Prompt 1 |
-| [`linkedin-content-ideation-news`](skills/linkedin-content-ideation-news/SKILL.md) | Scans your niche for the ~20 most relevant, verified stories from the last 7 days and returns a theme table with shareable angles. | Prompt 2 |
-| [`linkedin-content-ideation-matrix`](skills/linkedin-content-ideation-matrix/SKILL.md) | Maps your content pillars against eight content types to generate dozens of evergreen ideas from your own expertise. | Prompt 3 |
-| [`linkedin-hooks`](skills/linkedin-hooks/SKILL.md) | Writes scroll-stopping first lines: an unexpected opener plus a contradictory line, 40 characters each, with digits and first-person phrasing. | Prompt 4 |
-| [`linkedin-post-writer`](skills/linkedin-post-writer/SKILL.md) | Drafts a ready-to-publish, mobile-skimmable LinkedIn post in a chosen framework (PAS, AIDA, BAB, STAR, SLAY). | Prompt 5 |
-| [`linkedin-infographics`](skills/linkedin-infographics/SKILL.md) | Creates a hand-drawn whiteboard-style infographic at 1080×1350 — brief first, then the image. | Prompt 6 |
-| [`linkedin-carousels`](skills/linkedin-carousels/SKILL.md) | Turns a topic or article into a 4:5 (1080×1350) carousel — slide-by-slide brief first, then generation. | Prompt 7 |
-| [`linkedin-quote-posts`](skills/linkedin-quote-posts/SKILL.md) | Suggests quote options for a caption and a 1080×1350 image prompt to bake the chosen quote into a reference style. | Prompt 8 |
-| [`linkedin-analytics-dashboard`](skills/linkedin-analytics-dashboard/SKILL.md) | Audits your LinkedIn analytics export and builds a dark-themed interactive dashboard plus a written growth analysis and five recommendations. | Prompt 9 |
+| [`linkedin-analytics-dashboard`](skills/linkedin-analytics-dashboard/SKILL.md) | Audits a LinkedIn analytics export — discovery, engagement, top posts, followers and demographics — and builds a dark-themed interactive dashboard plus a written growth analysis with five specific content recommendations. | Prompt 9 |
+| [`linkedin-carousels`](skills/linkedin-carousels/SKILL.md) | Turns a topic or article into a LinkedIn carousel at 4:5 (1080x1350) — first a slide-by-slide design brief for approval, then a generated carousel in a consistent brand style. | Prompt 7 |
+| [`linkedin-content-ideation-matrix`](skills/linkedin-content-ideation-matrix/SKILL.md) | Generates dozens of evergreen LinkedIn content ideas by mapping the user's content pillars (Y axis) against eight content types (X axis) — actionable, motivational, analytical, contrarian, observation, X vs Y, present vs future and listicle — into a matrix table with one specific idea per cell. | Prompt 3 |
+| [`linkedin-content-ideation-news`](skills/linkedin-content-ideation-news/SKILL.md) | Turns the agent into a niche research machine that finds the ~20 most relevant, verified stories from the last 7 days and returns them as a markdown theme table with platforms, representative links and a shareable angle per row. | Prompt 2 |
+| [`linkedin-hooks`](skills/linkedin-hooks/SKILL.md) | Writes scroll-stopping LinkedIn hook variations — a distinct opening line (40 characters, no question) followed by a contrasting bold opinion — using digits, first-person phrasing and tension. | Prompt 4 |
+| [`linkedin-infographics`](skills/linkedin-infographics/SKILL.md) | Creates a hand-drawn, whiteboard-style infographic at 1080x1350 for LinkedIn — first a content brief with visual suggestions, then a single generated image in coloured marker and highlighter style. | Prompt 6 |
+| [`linkedin-launch`](skills/linkedin-launch/SKILL.md) | Orchestrator for building and monetizing a LinkedIn presence with AI. | Orchestrator |
+| [`linkedin-post-writer`](skills/linkedin-post-writer/SKILL.md) | Drafts a ready-to-publish, mobile-skimmable LinkedIn post — 20 lines or fewer, ~200-250 words, a blank line after every line, a bolded hook, a contrasting twist, a core built on a chosen framework (PAS, AIDA, BAB, STAR or SLAY) and a repost call to action. | Prompt 5 |
+| [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/SKILL.md) | Rebuilds a LinkedIn profile into a conversion tool — headline options, a mobile-formatted About section, storytelling Experience rewrites, a Featured section strategy, and four ready-to-use image prompts (banner, profile picture, two Featured tiles) in exact LinkedIn pixel sizes. | Prompt 1 |
+| [`linkedin-quote-posts`](skills/linkedin-quote-posts/SKILL.md) | Suggests viral-style motivational quote options grouped by category from a caption, then provides a 1080x1350 image prompt to bake the chosen quote into a reference style. | Prompt 8 |
+<!-- skills:end -->
 
 Supporting docs live in [`docs/`](docs): the [content strategy](docs/content-strategy.md)
 (the 70/20/10 mix and the operating principles), the [copy frameworks](docs/copy-frameworks.md),
 and the [visual specs](docs/visual-specs.md) (exact image dimensions).
+
+The table above, the full [skills report](SKILLS.md) and the machine-readable [registry](index.json)
+are **generated** from the skills by `scripts/generate_catalog.py` — edit a skill, not the
+catalogue. Each skill also ships `evals/evals.json`; the evaluation status is tracked in
+[BENCHMARK.md](BENCHMARK.md).
+
+---
+
+## Quality gates
+
+Every skill is held to the [Agent Skills specification](https://agentskills.io/specification)
+and this repository's own rules. Two scripts run in CI on every push and pull request:
+
+- `python3 scripts/generate_catalog.py --check` — fails if `index.json`, `SKILLS.md` or the
+  README table has drifted from the skills.
+- `python3 scripts/validate_skills.py` — checks frontmatter and naming, description length,
+  `metadata.version`, body size, one-level-deep `references/`, resolution of every bundled
+  path, relative links, and the `evals/` schema.
+
+A scheduled job additionally checks external links with
+[lychee](https://github.com/lycheeverse/lychee). Whether each skill beats a no-skill baseline
+is tracked in [BENCHMARK.md](BENCHMARK.md).
+
+Run the same checks locally:
+
+```bash
+pip install -r requirements.txt
+python3 scripts/generate_catalog.py --check
+python3 scripts/validate_skills.py
+```
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "skill_name": "linkedin-content-ideation-matrix",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I run a boutique agency helping B2B SaaS founders with AI content and LinkedIn growth. I've been doing this for six years and led content for two funded startups before that. My pillars are AI content creation, LinkedIn growth, personal branding and marketing automation. Give me content ideas.",
+      "expected_output": "A content matrix table: the four pillars as rows, the eight content types as columns, each cell holding one specific, niche-specific idea.",
+      "assertions": [
+        "The table's rows are the four content pillars",
+        "The table has eight content-type columns",
+        "Every cell contains a specific idea rather than a restated category name",
+        "At least one cell draws on the user's own experience or point of view"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a content matrix for me.",
+      "expected_output": "The agent asks for a detailed description and the content pillars before generating, rather than inventing a persona.",
+      "assertions": [
+        "The agent asks for who the user is and what they discuss",
+        "The agent asks for the content pillars",
+        "No assumed persona or fabricated expertise is used"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 ---
 name: linkedin-content-ideation-news
 description: Turns the agent into a niche research machine that finds the ~20 most relevant, verified stories from the last 7 days and returns them as a markdown theme table with platforms, representative links and a shareable angle per row. Use when someone wants timely LinkedIn post ideas, industry-news content, trend research, or growth-style content from what is happening in their niche right now.
+license: MIT
+compatibility: "Requires web search; live social feeds (Reddit, X) may require a browsing tool."
+metadata:
+  source_prompt: "Prompt 2"
+  version: "1.0.0"
+  inputs: "One niche."
+  outputs: "A markdown table of about 20 verified, in-window themes with shareable angles."
 ---
 
 # Content Ideation — Part 1: niche news scan

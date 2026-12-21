@@ -1,0 +1,26 @@
+{
+  "skill_name": "linkedin-launch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to grow on LinkedIn and get leads.",
+      "expected_output": "The agent runs or reads the brand config, explains the 70-20-10 mix and daily cadence, and routes to the profile skill first for a new user.",
+      "assertions": [
+        "The agent asks the intake questions or reads an existing config",
+        "The agent names the 70-20-10 content mix",
+        "The agent routes to the profile skill before content skills",
+        "The agent does not promise a specific follower or lead number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My posts get no leads, what am I doing wrong?",
+      "expected_output": "The agent diagnoses in the documented order (profile, then hook, then data) and asks what evidence exists rather than asserting a cause.",
+      "assertions": [
+        "The agent asks whether analytics data exists before diagnosing",
+        "The agent does not assert a single cause without evidence",
+        "The agent names at least one candidate cause from the documented order"
+      ]
+    }
+  ]
+}

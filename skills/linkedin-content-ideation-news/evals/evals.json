@@ -1,0 +1,27 @@
+{
+  "skill_name": "linkedin-content-ideation-news",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find this week's news in the AI marketing niche for LinkedIn posts.",
+      "expected_output": "A markdown table, prefixed by a single 'As of <date>' line, listing the most relevant in-window stories with platforms, sources, links, debate and a shareable angle.",
+      "assertions": [
+        "The first line is 'As of' followed by a real date",
+        "The output is a markdown table with no prose outside it",
+        "The table has the eight columns named in the specification",
+        "No item carries a publish date older than 7 days",
+        "No placeholder or invented URL appears in the table"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Do the same for the competitive knitting niche.",
+      "expected_output": "A table with fewer themes if the niche is genuinely quiet, with reachable platforms stated honestly rather than padded.",
+      "assertions": [
+        "The output states which platforms were actually reachable",
+        "Fewer than 20 themes are returned rather than padding the table",
+        "No link, metric or date is invented"
+      ]
+    }
+  ]
+}

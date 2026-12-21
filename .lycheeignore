@@ -1,0 +1,4 @@
+# URLs excluded from the scheduled link check.
+# The repo README uses a placeholder owner until the remote is created.
+<YOUR-GITHUB-USERNAME>
+github.com/<YOUR-GITHUB-USERNAME>

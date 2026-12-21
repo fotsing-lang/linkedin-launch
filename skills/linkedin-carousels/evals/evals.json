@@ -1,0 +1,25 @@
+{
+  "skill_name": "linkedin-carousels",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a carousel from this article about migrating from a cold-email pipeline to LinkedIn. My brand blue is #1B3576.",
+      "expected_output": "First a slide-by-slide design brief with visual suggestions, stopping for approval; then, on approval, a carousel generated at 4:5, 1080x1350, in the user's brand style.",
+      "assertions": [
+        "A slide-by-slide brief is produced and approval is requested before generation",
+        "No images are generated before the outline is approved",
+        "The format is specified as 4:5 at 1080 x 1350",
+        "The brand style is edited to the user's palette rather than left as the example"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Carousel, one slide only please.",
+      "expected_output": "The agent points out that a one-slide carousel is not a carousel and offers either a single infographic or a multi-slide carousel.",
+      "assertions": [
+        "The agent does not produce a one-slide carousel without noting the mismatch",
+        "The agent offers the appropriate alternative skill or format"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 ---
 name: linkedin-analytics-dashboard
 description: Audits a LinkedIn analytics export — discovery, engagement, top posts, followers and demographics — and builds a dark-themed interactive dashboard plus a written growth analysis with five specific content recommendations. Use when someone wants to analyze their LinkedIn performance, find their best posts, measure follower growth, or plan an optimal posting schedule from their own data.
+license: MIT
+compatibility: "Requires reading an XLSX/CSV export and running code to render a charting dashboard."
+metadata:
+  source_prompt: "Prompt 9"
+  version: "1.0.0"
+  inputs: "A LinkedIn analytics export (discovery, engagement, top posts, followers, demographics)."
+  outputs: "A dark-themed interactive dashboard plus a written growth analysis and five content recommendations."
 ---
 
 # LinkedIn Analytics Dashboard

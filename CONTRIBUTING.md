@@ -38,10 +38,15 @@ or edit a skill:
 
 ## Pre-submit checklist
 
-- The new/edited `SKILL.md` parses as YAML and `name` matches the folder.
-- Every `references/` path named in `SKILL.md` exists.
+- `pip install -r requirements.txt` then `python3 scripts/generate_catalog.py` and
+  `python3 scripts/validate_skills.py` both pass (the second also checks the catalogue is
+  not stale).
+- The new/edited `SKILL.md` parses as YAML; `name` matches the folder; `license` and
+  `metadata.version` are present.
+- Every `references/` path named in `SKILL.md` exists, and `references/` stays one level deep.
+- The skill has `evals/evals.json` with realistic prompts and **atomic** assertions (one
+  criterion each).
 - The skill runs end to end on a real input (or a clearly-labelled synthetic one).
-- The README skill table still matches the folders in `skills/`.
 - Attribution and licence lines are intact.
 
 ## Commit style

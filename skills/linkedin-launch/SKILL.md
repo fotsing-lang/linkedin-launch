@@ -1,6 +1,12 @@
 ---
 name: linkedin-launch
 description: Orchestrator for building and monetizing a LinkedIn presence with AI. Use when someone wants to grow on LinkedIn, build authority, generate inbound leads, overhaul a weak profile, or run a repeatable content system. Routes to sub-skills for profile optimization, content ideation, hooks, post writing, infographics, carousels, quote posts and analytics, and defines the 70-20-10 content mix and the end-to-end sequencing.
+license: MIT
+metadata:
+  source_prompt: "Orchestrator"
+  version: "1.0.0"
+  inputs: "The user's LinkedIn goal, audience, offer, featured links, brand colours, social proof and content pillars."
+  outputs: "A brand config, a routing decision, and the end-to-end workflow sequence."
 ---
 
 # LinkedIn Launch — orchestrator

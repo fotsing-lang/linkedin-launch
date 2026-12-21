@@ -1,0 +1,44 @@
+name: skills
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Mondays 06:00 UTC — external link check (mirrors "validate links on a schedule").
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    name: Conformance + catalogue drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Catalogue drift check
+        run: python3 scripts/generate_catalog.py --check
+      - name: Conformance gate
+        run: python3 scripts/validate_skills.py
+
+  links:
+    name: External link check (scheduled)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 2 --accept 200,206,429
+            README.md SKILLS.md BENCHMARK.md CONTRIBUTING.md ATTRIBUTION.md docs skills
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

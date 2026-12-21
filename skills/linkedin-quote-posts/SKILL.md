@@ -1,6 +1,13 @@
 ---
 name: linkedin-quote-posts
 description: Suggests viral-style motivational quote options grouped by category from a caption, then provides a 1080x1350 image prompt to bake the chosen quote into a reference style. Use when someone wants a quote graphic, quote post, text-on-image visual, or a fast, low-lift visual post for LinkedIn.
+license: MIT
+compatibility: "Requires an image-generation tool and a reference image for the style."
+metadata:
+  source_prompt: "Prompt 8"
+  version: "1.0.0"
+  inputs: "A caption, plus a reference image for the quote graphic's style."
+  outputs: "Quote options grouped by category, then a 1080x1350 quote image."
 ---
 
 # Quote Posts

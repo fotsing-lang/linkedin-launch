@@ -1,0 +1,31 @@
+{
+  "skill_name": "linkedin-post-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a LinkedIn post. Topic: why I stopped chasing viral reach. Framework: PAS. Context: agency owners who post daily and see no leads.",
+      "expected_output": "A ready-to-publish post only: 20 lines or fewer, about 200-250 words, a blank line after every line, a bolded hook, a contrasting second line, a Problem-Agitation-Solution core, and a repost call to action.",
+      "assertions": [
+        "The output is the post only, with no commentary or notes",
+        "The output is at most 20 lines",
+        "The output is roughly 200 to 250 words",
+        "Line 1 is bolded and 50 characters or fewer",
+        "Line 2 contradicts or reframes line 1",
+        "The body follows Problem then Agitation then Solution",
+        "The post contains no em dashes",
+        "The post ends with a repost call to action and the recycle symbol"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a post using the BAB framework. Topic: my first 6 months on LinkedIn felt like shouting into the void. Context: new creators about to quit.",
+      "expected_output": "A post structured as Before, After, Bridge, using the same length and formatting rules.",
+      "assertions": [
+        "The body follows Before then After then Bridge",
+        "The output is at most 20 lines",
+        "Most lines are 55 characters or fewer",
+        "No question appears in the post unless the hook is a question"
+      ]
+    }
+  ]
+}

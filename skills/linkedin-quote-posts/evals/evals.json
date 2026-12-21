@@ -1,0 +1,26 @@
+{
+  "skill_name": "linkedin-quote-posts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Suggest quotes for this caption: 'Consistency beats intensity when you are building an audience.' Then make the graphic.",
+      "expected_output": "Quote options grouped by category, then a self-contained image prompt at 1080x1350 that recreates a reference image's style with the chosen quote.",
+      "assertions": [
+        "Quote options are grouped by category and labelled",
+        "The chosen quote matches the caption's meaning",
+        "The image is specified at 1080 x 1350",
+        "A reference image is named as the style guide",
+        "No horizontal size is specified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a quote graphic, 16:9 please.",
+      "expected_output": "The agent keeps the 1080x1350 feed size and explains that horizontal dimensions get lost in the LinkedIn feed.",
+      "assertions": [
+        "The agent recommends 1080 x 1350 rather than 16:9",
+        "The agent explains why the vertical size performs better in the feed"
+      ]
+    }
+  ]
+}

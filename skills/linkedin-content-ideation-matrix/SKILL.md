@@ -1,6 +1,12 @@
 ---
 name: linkedin-content-ideation-matrix
 description: Generates dozens of evergreen LinkedIn content ideas by mapping the user's content pillars (Y axis) against eight content types (X axis) — actionable, motivational, analytical, contrarian, observation, X vs Y, present vs future and listicle — into a matrix table with one specific idea per cell. Use when someone needs post ideas from their own expertise, a content calendar, or a bank of evergreen topics to draw from.
+license: MIT
+metadata:
+  source_prompt: "Prompt 3"
+  version: "1.0.0"
+  inputs: "A detailed description of who the user is and what they discuss, plus three to four content pillars."
+  outputs: "A content matrix: pillars as rows, eight content types as columns, one specific idea per cell."
 ---
 
 # Content Ideation — Part 2: the content matrix

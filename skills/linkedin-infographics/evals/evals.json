@@ -1,0 +1,27 @@
+{
+  "skill_name": "linkedin-infographics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn this into an infographic for LinkedIn: 5 ways to use AI in your content workflow.",
+      "expected_output": "A content brief with per-section visual suggestions, approved before generation, then one self-contained image prompt for a hand-drawn whiteboard graphic at 1080x1350.",
+      "assertions": [
+        "A content brief with visual suggestions is produced before any image is generated",
+        "The image prompt specifies 1080 x 1350",
+        "The prompt requires a hand-drawn marker-pen and highlighter style",
+        "The prompt forbids digital fonts and requires handwritten text",
+        "The prompt includes a footer line with a name and positioning placeholder"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just make the infographic image, skip the brief.",
+      "expected_output": "The agent explains that the brief precedes generation, or produces and confirms the brief before generating.",
+      "assertions": [
+        "The agent does not skip the brief entirely",
+        "The final image prompt is a single self-contained request",
+        "Every claim in the graphic traces to the supplied content"
+      ]
+    }
+  ]
+}

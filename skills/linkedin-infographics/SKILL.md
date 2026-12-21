@@ -1,6 +1,13 @@
 ---
 name: linkedin-infographics
 description: Creates a hand-drawn, whiteboard-style infographic at 1080x1350 for LinkedIn — first a content brief with visual suggestions, then a single generated image in coloured marker and highlighter style. Use when someone wants an infographic, whiteboard graphic, cheat sheet, educational visual or a high-reach graphic for a LinkedIn post.
+license: MIT
+compatibility: "Requires an image-generation tool that renders text in a hand-drawn style."
+metadata:
+  source_prompt: "Prompt 6"
+  version: "1.0.0"
+  inputs: "Source material (a post, blog, research or newsletter) to turn into a graphic."
+  outputs: "An approved infographic brief, then a single 1080x1350 whiteboard-style image."
 ---
 
 # Infographics (whiteboard style)

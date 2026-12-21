@@ -1,0 +1,28 @@
+{
+  "skill_name": "linkedin-hooks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me hooks for a post about replacing 3 freelancers with one AI agent.",
+      "expected_output": "Several hook variations, each an opening line of 40 characters or fewer (not a question) followed by a contrasting bold opinion of 40 characters or fewer, using first-person phrasing and a metric.",
+      "assertions": [
+        "At least three hook variations are returned",
+        "Every opening line is 40 characters or fewer",
+        "No opening line is a question",
+        "Every second line contrasts with its opening line",
+        "At least one hook contains a number or metric",
+        "At least one hook uses an 'I' or 'How I' statement"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write me a hook about AI.",
+      "expected_output": "The agent either asks for a more specific topic or produces hooks tied to the user's own angle, not generic AI commentary.",
+      "assertions": [
+        "The hooks are about a specific claim, not generic AI commentary",
+        "The agent asks for a topic or point of view if the input is too vague",
+        "Every opening line is 40 characters or fewer"
+      ]
+    }
+  ]
+}

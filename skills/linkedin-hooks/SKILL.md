@@ -1,6 +1,12 @@
 ---
 name: linkedin-hooks
 description: Writes scroll-stopping LinkedIn hook variations — a distinct opening line (40 characters, no question) followed by a contrasting bold opinion — using digits, first-person phrasing and tension. Use when someone needs a hook, an opening line, a first line, or a stronger first line for a LinkedIn post, and wants several options to choose from.
+license: MIT
+metadata:
+  source_prompt: "Prompt 4"
+  version: "1.0.0"
+  inputs: "One post topic."
+  outputs: "Multiple hook variations, each a <=40-character opening line plus a contrasting <=40-character bold opinion."
 ---
 
 # Captivating Hooks

@@ -36,20 +36,40 @@ the runs, grading and aggregation.
 
 ## Results
 
-### Iteration 1 — pending
+### Iteration 1 — pilot (2026-12-21)
 
-| Skill | Cases | with_skill pass | baseline pass | Δ pass | Δ tokens | Δ time | Human review |
-|---|---:|---:|---:|---:|---:|---:|---|
-| linkedin-launch | 2 | — | — | — | — | — | — |
-| linkedin-profile-optimizer | 2 | — | — | — | — | — | mandatory |
-| linkedin-content-ideation-news | 2 | — | — | — | — | — | — |
-| linkedin-content-ideation-matrix | 2 | — | — | — | — | — | — |
-| linkedin-hooks | 2 | — | — | — | — | — | — |
-| linkedin-post-writer | 2 | — | — | — | — | — | — |
-| linkedin-infographics | 2 | — | — | — | — | — | mandatory |
-| linkedin-carousels | 2 | — | — | — | — | — | mandatory |
-| linkedin-quote-posts | 2 | — | — | — | — | — | mandatory |
-| linkedin-analytics-dashboard | 2 | — | — | — | — | — | — |
+A **pilot**, not the full suite: 2 of the 10 skills, all 4 of their cases, 8 runs
+(4 evaluations × `with_skill` / `without_skill`), each in an isolated context.
+Raw outputs live under `benchmarks/iteration-1/` (git-ignored). Mechanical
+assertions (line counts, character limits, em dashes, recycle CTA, post-only)
+were graded by script; judgement assertions (framework followed, hook on line 1)
+by reading the outputs.
+
+| Skill | Cases | with_skill pass | baseline pass | Δ pass | Notes |
+|---|---:|---:|---:|---:|---|
+| `linkedin-post-writer` | 2 | 11/12 (92%) | 3/12 (25%) | **+67 pts** | 1 non-pass: word count landed at 193 / 196 vs the 200–250 target |
+| `linkedin-hooks` | 2 | 9/9 (100%) | 4/9 (44%) | **+56 pts** | baseline produced long one-liners, not ≤40-char paired hooks |
+| **pilot total** | **4** | **20/21 (95%)** | **7/21 (33%)** | **+62 pts** | |
+
+Not yet run (8 skills, 16 cases): `linkedin-launch`, `linkedin-profile-optimizer`,
+`linkedin-content-ideation-news`, `linkedin-content-ideation-matrix`,
+`linkedin-infographics`, `linkedin-carousels`, `linkedin-quote-posts`,
+`linkedin-analytics-dashboard`. The visual skills additionally need a human
+review of the generated image, which no assertion over the prompt text can
+capture.
+
+**Findings**
+
+- The skill's mechanical constraints (≤20 lines, bolded ≤50-char hook, no em
+  dashes, recycle CTA, post-only, ≤40-char hook pairs) separate the two
+  configurations almost completely. The baseline is fluent and longer, and
+  breaks exactly those constraints.
+- One genuine gap: `post-writer` outputs sat at the floor of the word band
+  (193, 196 against 200–250). Candidate fix — restate the band as a floor for
+  the core stage, or widen it to ~190–250.
+- Two assertions pass in **both** configurations (framework shape: PAS/BAB
+  followed). A capable baseline knows those frameworks, so they measure little;
+  candidates for removal or replacement with a constraint-bearing assertion.
 
 ## Iterating
 
@@ -67,4 +87,6 @@ sign-off here:
 
 | Skill | Version | Reviewed by | Date | Verdict |
 |---|---|---|---|---|
-| — | — | pending | — | not yet run |
+| `linkedin-post-writer` | 1.0.0 | pilot (script + read) | 2026-12-21 | lift confirmed (+67 pts) — word-band gap to tighten |
+| `linkedin-hooks` | 1.0.0 | pilot (script + read) | 2026-12-21 | lift confirmed (+56 pts) |
+| 8 other skills | 1.0.0 | not run | — | pending |

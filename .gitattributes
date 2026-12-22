@@ -1,0 +1,9 @@
+# Normalise line endings across platforms; keep binaries binary.
+# Prevents the CRLF/LF churn between macOS, Linux CI and Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

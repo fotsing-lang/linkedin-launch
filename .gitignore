@@ -6,6 +6,9 @@ linkedin-config.md
 output/
 assets/generated/
 
+# Evaluation runs (with_skill / without_skill outputs, grading, benchmarks)
+benchmarks/
+
 # macOS Finder alias (a local pointer to source material, not repo content)
 * alias
 

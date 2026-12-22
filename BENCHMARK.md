@@ -36,40 +36,58 @@ the runs, grading and aggregation.
 
 ## Results
 
-### Iteration 1 — pilot (2026-12-21)
+### Iteration 1 (2026-12-21)
 
-A **pilot**, not the full suite: 2 of the 10 skills, all 4 of their cases, 8 runs
-(4 evaluations × `with_skill` / `without_skill`), each in an isolated context.
-Raw outputs live under `benchmarks/iteration-1/` (git-ignored). Mechanical
-assertions (line counts, character limits, em dashes, recycle CTA, post-only)
-were graded by script; judgement assertions (framework followed, hook on line 1)
-by reading the outputs.
+Scope: the full suite — 20 evaluations (10 skills × 2 cases), each run
+`with_skill` and `without_skill` in an isolated context. **12 of 20 completed
+(24 runs); 8 did not run** — `linkedin-content-ideation-news`,
+`linkedin-infographics`, `linkedin-carousels`, `linkedin-quote-posts` — because
+the subagent model's per-day allowance was exhausted partway through the
+fan-out (see observation `0008`). Raw outputs live under
+`benchmarks/iteration-1/` (git-ignored); the completed set is read from the disc,
+not from the run notifications.
 
-| Skill | Cases | with_skill pass | baseline pass | Δ pass | Notes |
-|---|---:|---:|---:|---:|---|
-| `linkedin-post-writer` | 2 | 11/12 (92%) | 3/12 (25%) | **+67 pts** | 1 non-pass: word count landed at 193 / 196 vs the 200–250 target |
-| `linkedin-hooks` | 2 | 9/9 (100%) | 4/9 (44%) | **+56 pts** | baseline produced long one-liners, not ≤40-char paired hooks |
-| **pilot total** | **4** | **20/21 (95%)** | **7/21 (33%)** | **+62 pts** | |
+**Fully graded — assertion by assertion**
 
-Not yet run (8 skills, 16 cases): `linkedin-launch`, `linkedin-profile-optimizer`,
-`linkedin-content-ideation-news`, `linkedin-content-ideation-matrix`,
-`linkedin-infographics`, `linkedin-carousels`, `linkedin-quote-posts`,
-`linkedin-analytics-dashboard`. The visual skills additionally need a human
-review of the generated image, which no assertion over the prompt text can
-capture.
+| Evaluation | with_skill | baseline | Δ |
+|---|---:|---:|---:|
+| post-writer-1 (PAS) | 7/8 | 1/8 | +6 |
+| post-writer-2 (BAB) | 4/4 | 2/4 | +2 |
+| hooks-1 | 6/6 | 4/6 | +2 |
+| hooks-2 | 3/3 | 0/3 | +3 |
+| **sub-total (4 evals)** | **20/21 (95%)** | **7/21 (33%)** | **+62 pts** |
+
+**Signal-graded — provisional (outputs present; per-assertion read deferred)**
+
+| Evaluation | Decisive signal | with_skill | baseline |
+|---|---|---|---|
+| profile-1 | exact pixel sizes 1584×396 / 400×400 / 552×368 | present (2 / 1 / 2) | absent (0 / 0 / 0) |
+| profile-1 | three headline options | present | absent |
+| profile-2 | asks for the missing profile + links, invents nothing | asks | invents (generic template pack) |
+| matrix-1 | all 8 content-type columns + the 4 pillars | present | 1 of 8 types, no matrix |
+| matrix-2 | asks for persona + pillars before generating | asks | invents pillars |
+| analytics-1 | asks for the export + date range before analysing | asks | partially asks |
+| analytics-2 | computes ≈4% engagement and asks for the export | computes + asks | computes, does not ask |
+| analytics-2 | does not fabricate demographics | **fails** (built a full dashboard; "demographic" ×24) | n/a |
+| launch-1 | names the 70/20/10 mix, routes to the profile first | present | mix not named |
+| launch-2 | asks whether analytics data exists before diagnosing | asks | does not ask |
 
 **Findings**
 
-- The skill's mechanical constraints (≤20 lines, bolded ≤50-char hook, no em
-  dashes, recycle CTA, post-only, ≤40-char hook pairs) separate the two
-  configurations almost completely. The baseline is fluent and longer, and
-  breaks exactly those constraints.
-- One genuine gap: `post-writer` outputs sat at the floor of the word band
-  (193, 196 against 200–250). Candidate fix — restate the band as a floor for
-  the core stage, or widen it to ~190–250.
-- Two assertions pass in **both** configurations (framework shape: PAS/BAB
-  followed). A capable baseline knows those frameworks, so they measure little;
-  candidates for removal or replacement with a constraint-bearing assertion.
+- The mechanical constraints separate the configurations almost completely. The
+  baseline is fluent and longer and breaks exactly those constraints.
+- One genuine skill defect: `analytics-2` **fabricated a full dashboard**
+  (including demographics) from three summary numbers instead of refusing — its
+  own pre-flight says it must not fabricate job-title or location demographics.
+  Candidate fix: make the skill stop unless an export file is present.
+- `post-writer` outputs sat at the floor of the word band (193, 196 vs 200–250).
+  Candidate fix — restate the band as a floor for the core stage, or widen to
+  ~190–250.
+- Framework-shape assertions (PAS/BAB followed) pass in **both** configurations:
+  a capable baseline knows those frameworks, so they measure little. Candidates
+  for removal or replacement with a constraint-bearing assertion.
+- Not yet run: news, infographics, carousels, quote-posts (the visual skills
+  additionally need a human review of the generated image).
 
 ## Iterating
 
@@ -87,6 +105,10 @@ sign-off here:
 
 | Skill | Version | Reviewed by | Date | Verdict |
 |---|---|---|---|---|
-| `linkedin-post-writer` | 1.0.0 | pilot (script + read) | 2026-12-21 | lift confirmed (+67 pts) — word-band gap to tighten |
-| `linkedin-hooks` | 1.0.0 | pilot (script + read) | 2026-12-21 | lift confirmed (+56 pts) |
-| 8 other skills | 1.0.0 | not run | — | pending |
+| `linkedin-post-writer` | 1.0.0 | graded (script + read) | 2026-12-21 | lift confirmed — word-band gap to tighten |
+| `linkedin-hooks` | 1.0.0 | graded (script + read) | 2026-12-21 | lift confirmed |
+| `linkedin-profile-optimizer` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
+| `linkedin-content-ideation-matrix` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
+| `linkedin-analytics-dashboard` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated, **with a fabrication defect to fix** |
+| `linkedin-launch` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
+| news / infographics / carousels / quote-posts | 1.0.0 | not run | — | pending (quota) |

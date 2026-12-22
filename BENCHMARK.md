@@ -91,6 +91,18 @@ not from the run notifications.
 - Not yet run: news, infographics, carousels, quote-posts (the visual skills
   additionally need a human review of the generated image).
 
+**Fix verification — iteration 2 (2026-12-21)**
+
+Both `analytics` cases were re-run against the fixed 1.1.0, and the barrier held:
+
+| Case | before (1.0.0) | after (1.1.0) |
+|---|---|---|
+| analytics-2 (three numbers given in chat) | built a 24 KB dashboard; "demographic" ×24 | stops deliberately; computes only labelled arithmetic on the supplied numbers; asks for the export; produces no panels |
+| analytics-1 (no data at all) | asked for the export | asks for the export; produces no metric at all |
+
+Evidence under `benchmarks/iteration-2/` (git-ignored). A barrier that is never tested is not a
+barrier; this is the test that makes the fix a claim rather than an intention.
+
 ## Iterating
 
 After a run, feed three signals back into the skill — failed assertions, human-review

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires reading an XLSX/CSV export and running code to render a charting dashboard."
 metadata:
   source_prompt: "Prompt 9"
-  version: "1.0.0"
+  version: "1.1.0"
   inputs: "A LinkedIn analytics export (discovery, engagement, top posts, followers, demographics)."
   outputs: "A dark-themed interactive dashboard plus a written growth analysis and five content recommendations."
 ---
@@ -15,6 +15,22 @@ metadata:
 > Part of **LinkedIn Launch** — open-source (MIT). Methodology adapted from Charlie Hills'
 > "9 prompts behind the 200k LinkedIn system" (see the repository's `ATTRIBUTION.md`).
 > Feedback: open an issue in this repository.
+
+## Stop condition — read before anything else
+
+Produce nothing that requires data you do not have.
+
+- **No export file** → the deliverable is a request for it: say how to get it (LinkedIn analytics
+  page → set the date range → **Export**, top right), and stop. Do not produce a dashboard,
+  audience panels, or an "illustrative" stand-in.
+- **Figures the user typed in chat** (e.g. "120,000 impressions, 4,800 engagements") may be used
+  for arithmetic on them alone — an engagement rate, a per-day average — and each such figure
+  must be labelled as computed from the supplied summary, **not** from the export.
+- **Panels that need the export** (job titles, industries, seniority, company size, top locations,
+  top posts) are named as *missing* when the file is absent. They are never estimated and never
+  filled with plausible values.
+
+A dashboard built on invented figures is worse than no dashboard: it reads as evidence.
 
 Creating content without analyzing it is a waste of time. The top 20% of posts drive the
 majority of results — this skill finds them and turns them into a plan.
@@ -74,6 +90,8 @@ Full section-by-section requirements are in `references/prompt.md`.
 
 ## Pre-flight before delivering
 
+- [ ] The **Stop condition** was honoured: every figure traces to the export or to numbers the
+      user supplied, and no audience/demographic panel was fabricated without the file.
 - [ ] Every sheet in the export was read (not just the first).
 - [ ] The two TOP POSTS tables were merged, not used separately.
 - [ ] The dashboard shows all six panels and formats large numbers (e.g. 67K).

@@ -80,6 +80,8 @@ not from the run notifications.
   (including demographics) from three summary numbers instead of refusing — its
   own pre-flight says it must not fabricate job-title or location demographics.
   Candidate fix: make the skill stop unless an export file is present.
+  **Fixed in 1.1.0** — a front-loaded `Stop condition` (a barrier ahead of the workflow, not a
+  louder rule) plus a new eval assertion covering it; see the release gate below.
 - `post-writer` outputs sat at the floor of the word band (193, 196 vs 200–250).
   Candidate fix — restate the band as a floor for the core stage, or widen to
   ~190–250.
@@ -109,6 +111,6 @@ sign-off here:
 | `linkedin-hooks` | 1.0.0 | graded (script + read) | 2026-12-21 | lift confirmed |
 | `linkedin-profile-optimizer` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
 | `linkedin-content-ideation-matrix` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
-| `linkedin-analytics-dashboard` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated, **with a fabrication defect to fix** |
+| `linkedin-analytics-dashboard` | 1.1.0 | signal-graded (provisional) | 2026-12-21 | lift indicated; fabrication defect **fixed** (Stop condition) |
 | `linkedin-launch` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
 | news / infographics / carousels / quote-posts | 1.0.0 | not run | — | pending (quota) |

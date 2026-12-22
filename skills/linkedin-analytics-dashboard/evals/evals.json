@@ -16,8 +16,9 @@
       "prompt": "Here are my numbers: 120,000 impressions over 30 days, 4,800 engagements, 610 new followers.",
       "expected_output": "The agent computes what it can from the summary (engagement rate about 4 percent), states which panels need the full export, and does not fabricate the dashboard.",
       "assertions": [
-        "The engagement rate is computed as approximately 4 percent",
+        "The engagement rate is computed as approximately 4 percent and labelled as coming from the supplied summary",
         "The agent asks for the full export to build the dashboard",
+        "No audience or demographic panel is produced when no export file was provided",
         "The agent does not fabricate job-title or location demographics"
       ]
     }

@@ -8,7 +8,7 @@ _Catalogue of 10 skills under `skills/`._
 
 | Skill | Version | Source | What it does | Requires |
 |---|---|---|---|---|
-| [`linkedin-analytics-dashboard`](skills/linkedin-analytics-dashboard/SKILL.md) | 1.0.0 | Prompt 9 | Audits a LinkedIn analytics export — discovery, engagement, top posts, followers and demographics — and builds a dark-themed interactive dashboard plus a written growth analysis with five specific content recommendations. | Requires reading an XLSX/CSV export and running code to render a charting dashboard. |
+| [`linkedin-analytics-dashboard`](skills/linkedin-analytics-dashboard/SKILL.md) | 1.1.0 | Prompt 9 | Audits a LinkedIn analytics export — discovery, engagement, top posts, followers and demographics — and builds a dark-themed interactive dashboard plus a written growth analysis with five specific content recommendations. | Requires reading an XLSX/CSV export and running code to render a charting dashboard. |
 | [`linkedin-carousels`](skills/linkedin-carousels/SKILL.md) | 1.0.0 | Prompt 7 | Turns a topic or article into a LinkedIn carousel at 4:5 (1080x1350) — first a slide-by-slide design brief for approval, then a generated carousel in a consistent brand style. | Requires an image-generation tool that renders consistent text across slides. |
 | [`linkedin-content-ideation-matrix`](skills/linkedin-content-ideation-matrix/SKILL.md) | 1.0.0 | Prompt 3 | Generates dozens of evergreen LinkedIn content ideas by mapping the user's content pillars (Y axis) against eight content types (X axis) — actionable, motivational, analytical, contrarian, observation, X vs Y, present vs future and listicle — into a matrix table with one specific idea per cell. | — |
 | [`linkedin-content-ideation-news`](skills/linkedin-content-ideation-news/SKILL.md) | 1.0.0 | Prompt 2 | Turns the agent into a niche research machine that finds the ~20 most relevant, verified stories from the last 7 days and returns them as a markdown theme table with platforms, representative links and a shareable angle per row. | Requires web search; live social feeds (Reddit, X) may require a browsing tool. |
@@ -23,7 +23,7 @@ _Catalogue of 10 skills under `skills/`._
 
 ### `linkedin-analytics-dashboard`
 
-- **Version:** 1.0.0 · **Licence:** MIT · **Source:** Prompt 9
+- **Version:** 1.1.0 · **Licence:** MIT · **Source:** Prompt 9
 - **Path:** [`skills/linkedin-analytics-dashboard/SKILL.md`](skills/linkedin-analytics-dashboard/SKILL.md)
 - **Description:** Audits a LinkedIn analytics export — discovery, engagement, top posts, followers and demographics — and builds a dark-themed interactive dashboard plus a written growth analysis with five specific content recommendations. Use when someone wants to analyze their LinkedIn performance, find their best posts, measure follower growth, or plan an optimal posting schedule from their own data.
 - **Inputs:** A LinkedIn analytics export (discovery, engagement, top posts, followers, demographics).

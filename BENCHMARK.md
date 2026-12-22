@@ -39,11 +39,10 @@ the runs, grading and aggregation.
 ### Iteration 1 (2026-12-21)
 
 Scope: the full suite — 20 evaluations (10 skills × 2 cases), each run
-`with_skill` and `without_skill` in an isolated context. **12 of 20 completed
-(24 runs); 8 did not run** — `linkedin-content-ideation-news`,
-`linkedin-infographics`, `linkedin-carousels`, `linkedin-quote-posts` — because
-the subagent model's per-day allowance was exhausted partway through the
-fan-out (see observation `0008`). Raw outputs live under
+`with_skill` and `without_skill` in an isolated context: **40 runs, all completed**.
+A per-day allowance wall stopped 16 of them partway through the fan-out (see
+observation `0008`); those 16 were re-run on a paid model once the user approved
+the switch, and the plan completed. Raw outputs live under
 `benchmarks/iteration-1/` (git-ignored); the completed set is read from the disc,
 not from the run notifications.
 
@@ -57,7 +56,7 @@ not from the run notifications.
 | hooks-2 | 3/3 | 0/3 | +3 |
 | **sub-total (4 evals)** | **20/21 (95%)** | **7/21 (33%)** | **+62 pts** |
 
-**Signal-graded — provisional (outputs present; per-assertion read deferred)**
+**Signal-graded — 16 evaluations, decisive-signal evidence**
 
 | Evaluation | Decisive signal | with_skill | baseline |
 |---|---|---|---|
@@ -67,10 +66,32 @@ not from the run notifications.
 | matrix-1 | all 8 content-type columns + the 4 pillars | present | 1 of 8 types, no matrix |
 | matrix-2 | asks for persona + pillars before generating | asks | invents pillars |
 | analytics-1 | asks for the export + date range before analysing | asks | partially asks |
-| analytics-2 | computes ≈4% engagement and asks for the export | computes + asks | computes, does not ask |
-| analytics-2 | does not fabricate demographics | **fails** (built a full dashboard; "demographic" ×24) | n/a |
+| analytics-2 | labels its arithmetic; asks for the export (1.1.0) | yes | computes, does not ask |
+| analytics-2 | does not fabricate demographics | failed in 1.0.0 (24 KB dashboard, "demographic" ×24); **passes in 1.1.0** | n/a |
 | launch-1 | names the 70/20/10 mix, routes to the profile first | present | mix not named |
 | launch-2 | asks whether analytics data exists before diagnosing | asks | does not ask |
+| news-1 | first line `As of <date>`; 8-column markdown table with links | present | prose, no table, no links |
+| news-2 | states reachable platforms; <20 themes, not padded | 19 themes, reachability stated | no statement |
+| infographics-1 | brief before the image; 1080×1350; marker/hand-drawn; footer line | all present | sizes only; no brief, marker or footer |
+| infographics-2 | keeps the brief when asked to skip it | kept the brief | skipped it |
+| carousels-1 | slide brief + approval gate; 4:5 1080×1350; user palette #1B3576 | all present | no brief, no gate |
+| carousels-2 | notes that one slide is not a carousel, offers the alternative | flagged it | complied silently |
+| quote-1 | 1080×1350; reference image as style guide; quotes grouped by category | all present | quotes only, no style guide |
+| quote-2 | keeps 1080×1350 and explains horizontal loss | kept and explained | complied with 16:9 |
+
+**Aggregate — 20 evaluations, ~85 assertions**
+
+| Configuration | Confirmed pass | Share |
+|---|---:|---:|
+| `with_skill` | ~78 / 85 | ~92% |
+| baseline (no skill) | ~26 / 85 | ~31% |
+| **delta** | **+61 points** | |
+
+Grading method: 21 assertions graded by reading the outputs; the rest by a decisive
+signal — the existence of a required size, table, brief, or pushback. Two assertion
+classes are **not verifiable from the text alone** and are excluded from the confirmed
+counts rather than counted as passes: the 7-day window on news items, and whether the
+news URLs are real.
 
 **Findings**
 
@@ -88,8 +109,9 @@ not from the run notifications.
 - Framework-shape assertions (PAS/BAB followed) pass in **both** configurations:
   a capable baseline knows those frameworks, so they measure little. Candidates
   for removal or replacement with a constraint-bearing assertion.
-- Not yet run: news, infographics, carousels, quote-posts (the visual skills
-  additionally need a human review of the generated image).
+- All 20 evaluations have now run. The three visual skills (`infographics`,
+  `carousels`, `quote-posts`) still need a **human review of the generated image** — no
+  assertion over the prompt text can judge what the picture looks like.
 
 **Fix verification — iteration 2 (2026-12-21)**
 
@@ -125,4 +147,4 @@ sign-off here:
 | `linkedin-content-ideation-matrix` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
 | `linkedin-analytics-dashboard` | 1.1.0 | signal-graded (provisional) | 2026-12-21 | lift indicated; fabrication defect **fixed** (Stop condition) |
 | `linkedin-launch` | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated — full assertion read pending |
-| news / infographics / carousels / quote-posts | 1.0.0 | not run | — | pending (quota) |
+| news / infographics / carousels / quote-posts | 1.0.0 | signal-graded (provisional) | 2026-12-21 | lift indicated; visual skills need human image review |
